@@ -1,9 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fitness_app/services/auth_service.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/sign_screen.dart';
 import 'package:fitness_app/Features/onboarding/presentation/screens/reset.dart';
-import 'package:fitness_app/core/widgets/responsive_scaffold.dart';
 import 'package:fitness_app/core/utils/device_size_adapter.dart';
 import 'package:fitness_app/Features/onboarding/presentation/screens/signin.dart';
 
@@ -78,7 +76,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     }
   }
 
-  // Create a responsive form container widget (copied from sign_screen.dart)
   Widget _buildResponsiveFormContainer({required Widget child}) {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -97,219 +94,227 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Stack(
-        children: [
-          // Background gradient
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.white,
-                  Colors.grey[100]!.withValues(alpha: 0.9),
-                ],
-              ),
-            ),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.white,
+              Colors.grey[100]!.withValues(alpha: 0.9),
+            ],
           ),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              // Header section
+              _buildHeader(),
 
-          // Email input form - Updated to exactly match sign_screen.dart
-          Positioned.fill(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  // Space for header
-                  SizedBox(height: MediaQuery.of(context).size.height * 0.322),
+              // Scrollable form content
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: DeviceSizeAdapter.getScaledWidth(context, 24),
+                  ),
+                  child: _buildResponsiveFormContainer(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                            height: DeviceSizeAdapter.getResponsiveSpacing(
+                                context, 60)),
 
-                  // Form elements container
-                  _buildResponsiveFormContainer(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          // Email input
-                          Stack(
-                            children: [
-                              Positioned(
-                                left: 0,
-                                right: 0,
-                                bottom: 4,
-                                child: Container(
-                                  height: 1,
-                                  color: Colors.grey[300],
-                                ),
-                              ),
-                              SizedBox(
-                                height: 24,
-                                child: Transform.translate(
-                                  offset: const Offset(0, -8),
-                                  child: TextField(
-                                    cursorColor: Colors.black,
-                                    cursorWidth: 1.2,
-                                    showCursor: true,
-                                    style: const TextStyle(
-                                      fontSize: 13.6,
-                                      fontFamily: '.SF Pro Display',
-                                      color: Colors.black,
-                                    ),
-                                    decoration: InputDecoration(
-                                      hintText: 'Email',
-                                      hintStyle: TextStyle(
-                                        color:
-                                            Colors.grey[600]!.withValues(alpha: 0.7),
-                                        fontSize: 13.6,
-                                        fontFamily: '.SF Pro Display',
-                                      ),
-                                      border: InputBorder.none,
-                                      enabledBorder: InputBorder.none,
-                                      focusedBorder: InputBorder.none,
-                                      isDense: true,
-                                      contentPadding: EdgeInsets.zero,
-                                    ),
-                                    controller: _emailController,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                        // Email input
+                        _buildEmailInput(),
+                      ],
                     ),
                   ),
-                ],
+                ),
               ),
-            ),
-          ),
 
-          // White box at bottom
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: MediaQuery.of(context).size.height * 0.148887,
-            child: Container(
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.zero,
-              ),
-            ),
+              // Bottom button section - pinned to bottom
+              _buildBottomButton(),
+            ],
           ),
+        ),
+      ),
+    );
+  }
 
-          // Continue button
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: MediaQuery.of(context).size.height * 0.06,
-            child: Container(
-              width: double.infinity,
-              height: MediaQuery.of(context).size.height * 0.0689,
-              decoration: BoxDecoration(
-                color: _isValidEmail
-                    ? Colors.black
-                    : Colors.black.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(28),
+  Widget _buildHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: DeviceSizeAdapter.getScaledPadding(
+              context, EdgeInsets.symmetric(horizontal: 24)),
+          child: Row(
+            children: [
+              IconButton(
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: Colors.black,
+                  size: DeviceSizeAdapter.getResponsiveIconSize(context, 24),
+                ),
+                onPressed: () {
+                  debugPrint("BACK BUTTON PRESSED in ForgotPasswordScreen");
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SignInScreen(),
+                    ),
+                  );
+                },
               ),
-              child: TextButton(
-                onPressed:
-                    (_isLoading || !_isValidEmail) ? null : _resetPassword,
-                child: _isLoading
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(color: Colors.white),
-                      )
-                    : const Text(
-                        'Reset Password',
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: '.SF Pro Display',
-                          color: Colors.white,
-                        ),
-                      ),
-              ),
-            ),
-          ),
-
-          // Header content - moved to be the last item in the Stack to ensure it's on top
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: MediaQuery.of(context).size.height * 0.07),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Row(
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.arrow_back,
-                            color: Colors.black, size: 24),
-                        onPressed: () {
-                          debugPrint("BACK BUTTON PRESSED in ForgotPasswordScreen");
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const SignInScreen(),
-                            ),
-                          );
-                        },
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 40),
-                          child: LinearProgressIndicator(
-                            value: 1 / 13,
-                            minHeight: 2,
-                            backgroundColor: const Color(0xFFE5E5EA),
-                            valueColor: const AlwaysStoppedAnimation<Color>(
-                                Colors.black),
-                          ),
-                        ),
-                      ),
-                    ],
+              SizedBox(
+                  width: DeviceSizeAdapter.getResponsiveSpacing(context, 16)),
+              Expanded(
+                child: Padding(
+                  padding: DeviceSizeAdapter.getScaledPadding(
+                      context, EdgeInsets.only(right: 40)),
+                  child: LinearProgressIndicator(
+                    value: 1 / 13,
+                    minHeight: DeviceSizeAdapter.getScaledSize(context, 2),
+                    backgroundColor: const Color(0xFFE5E5EA),
+                    valueColor:
+                        const AlwaysStoppedAnimation<Color>(Colors.black),
                   ),
                 ),
-                const SizedBox(height: 21.2),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Forgot your password?',
-                        style: TextStyle(
-                          fontSize: 34,
-                          fontWeight: FontWeight.w700,
-                          height: 1.21,
-                          fontFamily: '.SF Pro Display',
-                          letterSpacing: -0.5,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        "No worries! Enter your email to recover access.",
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w400,
-                          height: 1.3,
-                          fontFamily: '.SF Pro Display',
-                          color: Colors.grey[600],
-                        ),
-                      ),
-                    ],
-                  ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 21.2)),
+        Padding(
+          padding: DeviceSizeAdapter.getScaledPadding(
+              context, EdgeInsets.symmetric(horizontal: 24)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Forgot your password?',
+                style: TextStyle(
+                  fontSize:
+                      DeviceSizeAdapter.getResponsiveFontSize(context, 34),
+                  fontWeight: FontWeight.w700,
+                  height: 1.21,
+                  fontFamily: '.SF Pro Display',
+                  letterSpacing: -0.5,
                 ),
-              ],
+              ),
+              SizedBox(
+                  height: DeviceSizeAdapter.getResponsiveSpacing(context, 12)),
+              Text(
+                "No worries! Enter your email to recover access.",
+                style: TextStyle(
+                  fontSize:
+                      DeviceSizeAdapter.getResponsiveFontSize(context, 17),
+                  fontWeight: FontWeight.w400,
+                  height: 1.3,
+                  fontFamily: '.SF Pro Display',
+                  color: Colors.grey[600],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildEmailInput() {
+    return Stack(
+      children: [
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: DeviceSizeAdapter.getScaledSize(context, 4),
+          child: Container(
+            height: DeviceSizeAdapter.getScaledSize(context, 1),
+            color: Colors.grey[300],
+          ),
+        ),
+        SizedBox(
+          height: DeviceSizeAdapter.getScaledHeight(context, 24),
+          child: Transform.translate(
+            offset: Offset(0, -DeviceSizeAdapter.getScaledSize(context, 8)),
+            child: TextField(
+              cursorColor: Colors.black,
+              cursorWidth: 1.2,
+              showCursor: true,
+              style: TextStyle(
+                fontSize:
+                    DeviceSizeAdapter.getResponsiveFontSize(context, 13.6),
+                fontFamily: '.SF Pro Display',
+                color: Colors.black,
+              ),
+              decoration: InputDecoration(
+                hintText: 'Email',
+                hintStyle: TextStyle(
+                  color: Colors.grey[600]!.withValues(alpha: 0.7),
+                  fontSize:
+                      DeviceSizeAdapter.getResponsiveFontSize(context, 13.6),
+                  fontFamily: '.SF Pro Display',
+                ),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                isDense: true,
+                contentPadding: EdgeInsets.zero,
+              ),
+              controller: _emailController,
             ),
           ),
-        ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBottomButton() {
+    return Container(
+      width: double.infinity,
+      color: Colors.white,
+      padding: EdgeInsets.only(
+        left: DeviceSizeAdapter.getScaledWidth(context, 24),
+        right: DeviceSizeAdapter.getScaledWidth(context, 24),
+        top: DeviceSizeAdapter.getScaledHeight(context, 16),
+        bottom: DeviceSizeAdapter.getScaledHeight(context, 16),
+      ),
+      child: Container(
+        height: DeviceSizeAdapter.getScaledHeight(context, 56),
+        decoration: BoxDecoration(
+          color: _isValidEmail
+              ? Colors.black
+              : Colors.black.withValues(alpha: 0.3),
+          borderRadius: BorderRadius.circular(
+              DeviceSizeAdapter.getResponsiveRadius(context, 28)),
+        ),
+        child: TextButton(
+          onPressed: (_isLoading || !_isValidEmail) ? null : _resetPassword,
+          style: TextButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(
+                  DeviceSizeAdapter.getResponsiveRadius(context, 28)),
+            ),
+          ),
+          child: _isLoading
+              ? SizedBox(
+                  height: DeviceSizeAdapter.getScaledSize(context, 20),
+                  width: DeviceSizeAdapter.getScaledSize(context, 20),
+                  child: CircularProgressIndicator(color: Colors.white),
+                )
+              : Text(
+                  'Reset Password',
+                  style: TextStyle(
+                    fontSize:
+                        DeviceSizeAdapter.getResponsiveFontSize(context, 17),
+                    fontWeight: FontWeight.w500,
+                    fontFamily: '.SF Pro Display',
+                    color: Colors.white,
+                  ),
+                ),
+        ),
       ),
     );
   }

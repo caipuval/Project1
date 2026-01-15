@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fitness_app/Features/onboarding/presentation/screens/questions/weight_goal_screen.dart';
-import 'package:flutter/rendering.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class WeightHeightScreen extends StatefulWidget {
@@ -30,6 +29,12 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
   List<int> feetOptions = List.generate(8, (index) => index + 3); // 3-10 feet
   List<int> inchesOptions = List.generate(12, (index) => index); // 0-11 inches
 
+  // Controllers for scroll views
+  late FixedExtentScrollController _weightController;
+  late FixedExtentScrollController _feetController;
+  late FixedExtentScrollController _inchesController;
+  late FixedExtentScrollController _heightController;
+
   double get progress => currentStep / totalSteps;
 
   // Calculate height in centimeters based on feet and inches
@@ -49,7 +54,7 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
 
   // Save weight and height to SharedPreferences
   Future<void> _saveWeightHeight() async {
-    if (selectedWeight != null && _getHeightInCm() != null) {
+    if (selectedWeight > 0 && _getHeightInCm() > 0) {
       try {
         final prefs = await SharedPreferences.getInstance();
 
@@ -83,7 +88,8 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
         // Calculate height in cm
         final int heightInCm = _getHeightInCm();
         debugPrint("\nSAVING HEIGHT VALUE:");
-        debugPrint("Height value to save: $heightInCm cm (correctly converted)");
+        debugPrint(
+            "Height value to save: $heightInCm cm (correctly converted)");
 
         if (isImperial) {
           debugPrint(
@@ -211,6 +217,29 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
       // Calculate the metric equivalent of our default imperial height
       selectedHeight = _getHeightInCm();
     }
+
+    // Initialize scroll controllers with correct initial positions
+    _weightController = FixedExtentScrollController(
+      initialItem: selectedWeight - 100,
+    );
+    _feetController = FixedExtentScrollController(
+      initialItem: feetOptions.indexOf(selectedFeet),
+    );
+    _inchesController = FixedExtentScrollController(
+      initialItem: selectedInches,
+    );
+    _heightController = FixedExtentScrollController(
+      initialItem: selectedHeight - 140,
+    );
+  }
+
+  @override
+  void dispose() {
+    _weightController.dispose();
+    _feetController.dispose();
+    _inchesController.dispose();
+    _heightController.dispose();
+    super.dispose();
   }
 
   @override
@@ -299,23 +328,18 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
                 ),
 
                 // Fixed layout container to match iPhone 13 mini proportions
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    // Get available height after accounting for top elements and bottom area
-                    final availableHeight = constraints.maxHeight -
-                        150; // Subtract for bottom padding
-                    // iPhone 13 mini height: 812 points
-                    // Reference height for spacing calculation - the key to consistency
-                    const referenceHeight = 812.0;
-                    // Scale factor based on device height
-                    final scaleFactor =
-                        MediaQuery.of(context).size.height / referenceHeight;
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      // iPhone 13 mini height: 812 points
+                      // Reference height for spacing calculation - the key to consistency
+                      const referenceHeight = 812.0;
+                      // Scale factor based on device height
+                      final scaleFactor =
+                          MediaQuery.of(context).size.height / referenceHeight;
 
-                    // Position the toggle at the exact same relative position as on iPhone 13 mini
-                    return Container(
-                      height: availableHeight,
-                      padding: EdgeInsets.zero, // Remove padding from container
-                      child: Column(
+                      // Position the toggle at the exact same relative position as on iPhone 13 mini
+                      return Column(
                         crossAxisAlignment:
                             CrossAxisAlignment.center, // Center all children
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -412,50 +436,46 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
                                         // Weight picker
                                         Expanded(
                                           child: ClipRect(
-                                            child: OverflowBox(
-                                              maxHeight: double.infinity,
-                                              child: ListWheelScrollView
-                                                  .useDelegate(
-                                                itemExtent: 45,
-                                                perspective: 0.005,
-                                                diameterRatio: 1.5,
-                                                physics:
-                                                    FixedExtentScrollPhysics(),
-                                                onSelectedItemChanged: (index) {
-                                                  setState(() {
-                                                    selectedWeight =
-                                                        weightOptions[index];
-                                                  });
-                                                },
-                                                childDelegate:
-                                                    ListWheelChildBuilderDelegate(
-                                                  childCount:
-                                                      weightOptions.length,
-                                                  builder: (context, index) {
-                                                    final weight =
-                                                        weightOptions[index];
-                                                    final isSelected = weight ==
-                                                        selectedWeight;
-                                                    return Center(
-                                                      child: Text(
-                                                        '$weight lb',
-                                                        style: TextStyle(
-                                                          fontSize: isSelected
-                                                              ? 20
-                                                              : 16,
-                                                          fontWeight: isSelected
-                                                              ? FontWeight.bold
-                                                              : FontWeight
-                                                                  .normal,
-                                                          color: isSelected
-                                                              ? Colors.black
-                                                              : Colors
-                                                                  .grey[400],
-                                                        ),
+                                            child:
+                                                ListWheelScrollView.useDelegate(
+                                              itemExtent: 45,
+                                              perspective: 0.005,
+                                              diameterRatio: 1.5,
+                                              physics:
+                                                  const FixedExtentScrollPhysics(),
+                                              controller: _weightController,
+                                              onSelectedItemChanged: (index) {
+                                                setState(() {
+                                                  selectedWeight =
+                                                      weightOptions[index];
+                                                });
+                                              },
+                                              childDelegate:
+                                                  ListWheelChildBuilderDelegate(
+                                                childCount:
+                                                    weightOptions.length,
+                                                builder: (context, index) {
+                                                  final weight =
+                                                      weightOptions[index];
+                                                  final isSelected =
+                                                      weight == selectedWeight;
+                                                  return Center(
+                                                    child: Text(
+                                                      '$weight lb',
+                                                      style: TextStyle(
+                                                        fontSize: isSelected
+                                                            ? 20
+                                                            : 16,
+                                                        fontWeight: isSelected
+                                                            ? FontWeight.bold
+                                                            : FontWeight.normal,
+                                                        color: isSelected
+                                                            ? Colors.black
+                                                            : Colors.grey[400],
                                                       ),
-                                                    );
-                                                  },
-                                                ),
+                                                    ),
+                                                  );
+                                                },
                                               ),
                                             ),
                                           ),
@@ -498,62 +518,60 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
                                                     SizedBox(
                                                       width: 70,
                                                       child: ClipRect(
-                                                        child: OverflowBox(
-                                                          maxHeight:
-                                                              double.infinity,
-                                                          child:
-                                                              ListWheelScrollView
-                                                                  .useDelegate(
-                                                            itemExtent: 45,
-                                                            perspective: 0.005,
-                                                            diameterRatio: 1.5,
-                                                            physics:
-                                                                FixedExtentScrollPhysics(),
-                                                            onSelectedItemChanged:
-                                                                (index) {
-                                                              setState(() {
-                                                                selectedFeet =
-                                                                    feetOptions[
-                                                                        index];
-                                                              });
-                                                            },
-                                                            childDelegate:
-                                                                ListWheelChildBuilderDelegate(
-                                                              childCount:
-                                                                  feetOptions
-                                                                      .length,
-                                                              builder: (context,
-                                                                  index) {
-                                                                final feet =
-                                                                    feetOptions[
-                                                                        index];
-                                                                final isSelected =
-                                                                    feet ==
-                                                                        selectedFeet;
-                                                                return Center(
-                                                                  child: Text(
-                                                                    '$feet ft',
-                                                                    style:
-                                                                        TextStyle(
-                                                                      fontSize:
-                                                                          isSelected
-                                                                              ? 20
-                                                                              : 16,
-                                                                      fontWeight: isSelected
-                                                                          ? FontWeight
-                                                                              .bold
-                                                                          : FontWeight
-                                                                              .normal,
-                                                                      color: isSelected
-                                                                          ? Colors
-                                                                              .black
-                                                                          : Colors
-                                                                              .grey[400],
-                                                                    ),
+                                                        child:
+                                                            ListWheelScrollView
+                                                                .useDelegate(
+                                                          itemExtent: 45,
+                                                          perspective: 0.005,
+                                                          diameterRatio: 1.5,
+                                                          physics:
+                                                              const FixedExtentScrollPhysics(),
+                                                          controller:
+                                                              _feetController,
+                                                          onSelectedItemChanged:
+                                                              (index) {
+                                                            setState(() {
+                                                              selectedFeet =
+                                                                  feetOptions[
+                                                                      index];
+                                                            });
+                                                          },
+                                                          childDelegate:
+                                                              ListWheelChildBuilderDelegate(
+                                                            childCount:
+                                                                feetOptions
+                                                                    .length,
+                                                            builder: (context,
+                                                                index) {
+                                                              final feet =
+                                                                  feetOptions[
+                                                                      index];
+                                                              final isSelected =
+                                                                  feet ==
+                                                                      selectedFeet;
+                                                              return Center(
+                                                                child: Text(
+                                                                  '$feet ft',
+                                                                  style:
+                                                                      TextStyle(
+                                                                    fontSize:
+                                                                        isSelected
+                                                                            ? 20
+                                                                            : 16,
+                                                                    fontWeight: isSelected
+                                                                        ? FontWeight
+                                                                            .bold
+                                                                        : FontWeight
+                                                                            .normal,
+                                                                    color: isSelected
+                                                                        ? Colors
+                                                                            .black
+                                                                        : Colors
+                                                                            .grey[400],
                                                                   ),
-                                                                );
-                                                              },
-                                                            ),
+                                                                ),
+                                                              );
+                                                            },
                                                           ),
                                                         ),
                                                       ),
@@ -566,62 +584,60 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
                                                     SizedBox(
                                                       width: 70,
                                                       child: ClipRect(
-                                                        child: OverflowBox(
-                                                          maxHeight:
-                                                              double.infinity,
-                                                          child:
-                                                              ListWheelScrollView
-                                                                  .useDelegate(
-                                                            itemExtent: 45,
-                                                            perspective: 0.005,
-                                                            diameterRatio: 1.5,
-                                                            physics:
-                                                                FixedExtentScrollPhysics(),
-                                                            onSelectedItemChanged:
-                                                                (index) {
-                                                              setState(() {
-                                                                selectedInches =
-                                                                    inchesOptions[
-                                                                        index];
-                                                              });
-                                                            },
-                                                            childDelegate:
-                                                                ListWheelChildBuilderDelegate(
-                                                              childCount:
-                                                                  inchesOptions
-                                                                      .length,
-                                                              builder: (context,
-                                                                  index) {
-                                                                final inches =
-                                                                    inchesOptions[
-                                                                        index];
-                                                                final isSelected =
-                                                                    inches ==
-                                                                        selectedInches;
-                                                                return Center(
-                                                                  child: Text(
-                                                                    '$inches in',
-                                                                    style:
-                                                                        TextStyle(
-                                                                      fontSize:
-                                                                          isSelected
-                                                                              ? 20
-                                                                              : 16,
-                                                                      fontWeight: isSelected
-                                                                          ? FontWeight
-                                                                              .bold
-                                                                          : FontWeight
-                                                                              .normal,
-                                                                      color: isSelected
-                                                                          ? Colors
-                                                                              .black
-                                                                          : Colors
-                                                                              .grey[400],
-                                                                    ),
+                                                        child:
+                                                            ListWheelScrollView
+                                                                .useDelegate(
+                                                          itemExtent: 45,
+                                                          perspective: 0.005,
+                                                          diameterRatio: 1.5,
+                                                          physics:
+                                                              const FixedExtentScrollPhysics(),
+                                                          controller:
+                                                              _inchesController,
+                                                          onSelectedItemChanged:
+                                                              (index) {
+                                                            setState(() {
+                                                              selectedInches =
+                                                                  inchesOptions[
+                                                                      index];
+                                                            });
+                                                          },
+                                                          childDelegate:
+                                                              ListWheelChildBuilderDelegate(
+                                                            childCount:
+                                                                inchesOptions
+                                                                    .length,
+                                                            builder: (context,
+                                                                index) {
+                                                              final inches =
+                                                                  inchesOptions[
+                                                                      index];
+                                                              final isSelected =
+                                                                  inches ==
+                                                                      selectedInches;
+                                                              return Center(
+                                                                child: Text(
+                                                                  '$inches in',
+                                                                  style:
+                                                                      TextStyle(
+                                                                    fontSize:
+                                                                        isSelected
+                                                                            ? 20
+                                                                            : 16,
+                                                                    fontWeight: isSelected
+                                                                        ? FontWeight
+                                                                            .bold
+                                                                        : FontWeight
+                                                                            .normal,
+                                                                    color: isSelected
+                                                                        ? Colors
+                                                                            .black
+                                                                        : Colors
+                                                                            .grey[400],
                                                                   ),
-                                                                );
-                                                              },
-                                                            ),
+                                                                ),
+                                                              );
+                                                            },
                                                           ),
                                                         ),
                                                       ),
@@ -629,19 +645,19 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
                                                   ],
                                                 )
                                               // METRIC MODE: Show cm picker
-                                              : Container(
-                                                  width: 170,
-                                                  child: ClipRect(
-                                                    child: OverflowBox(
-                                                      maxHeight:
-                                                          double.infinity,
+                                              : Center(
+                                                  child: SizedBox(
+                                                    width: 170,
+                                                    child: ClipRect(
                                                       child: ListWheelScrollView
                                                           .useDelegate(
                                                         itemExtent: 45,
                                                         perspective: 0.005,
                                                         diameterRatio: 1.5,
                                                         physics:
-                                                            FixedExtentScrollPhysics(),
+                                                            const FixedExtentScrollPhysics(),
+                                                        controller:
+                                                            _heightController,
                                                         onSelectedItemChanged:
                                                             (index) {
                                                           setState(() {
@@ -652,13 +668,6 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
                                                                 'Selected metric height: $selectedHeight cm');
                                                           });
                                                         },
-                                                        // Calculate initial index based on current height
-                                                        controller:
-                                                            FixedExtentScrollController(
-                                                          initialItem:
-                                                              selectedHeight -
-                                                                  140,
-                                                        ),
                                                         childDelegate:
                                                             ListWheelChildBuilderDelegate(
                                                           childCount:
@@ -707,9 +716,9 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
                             ),
                           ),
                         ],
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
               ],
             ),
@@ -746,8 +755,10 @@ class _WeightHeightScreenState extends State<WeightHeightScreen> {
                   // Save weight and height before navigation
                   await _saveWeightHeight();
 
-                  Navigator.push(
-                    context,
+                  if (!mounted) return;
+
+                  // Use Navigator.of(context) to avoid BuildContext issues
+                  Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (context) => const WeightGoalScreen(),
                     ),

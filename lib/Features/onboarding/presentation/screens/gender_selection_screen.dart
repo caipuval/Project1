@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fitness_app/Features/onboarding/presentation/screens/weight_goal_copy_screen.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/speed_screen.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/comfort_screen.dart';
 import 'package:fitness_app/Features/onboarding/presentation/screens/calculation_screen.dart';
-import 'package:fitness_app/core/widgets/responsive_scaffold.dart';
 
 class GenderSelectionScreen extends StatefulWidget {
   final bool isMetric;
@@ -213,9 +210,10 @@ class _GenderSelectionScreenState extends State<GenderSelectionScreen> {
   }
 
   void _handleNavigation() {
+    if (!mounted) return;
+    
     if (selectedGoal == "Maintain weight") {
-      Navigator.push(
-        context,
+      Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => CalculationScreen(
             isMetric: widget.isMetric,
@@ -236,8 +234,7 @@ class _GenderSelectionScreenState extends State<GenderSelectionScreen> {
       );
     } else {
       // Normal flow - go to weight goal screen
-      Navigator.push(
-        context,
+      Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => WeightGoalCopyScreen(
             isMetric: widget.isMetric,

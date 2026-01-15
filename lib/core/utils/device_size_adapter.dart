@@ -58,4 +58,82 @@ class DeviceSizeAdapter {
       size: const Size(referenceWidth, referenceHeight),
     );
   }
+
+  /// Returns responsive padding based on screen width
+  /// Uses 16px on mobile, scales up on larger screens
+  static EdgeInsets getResponsivePadding(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final basePadding = width < 600 ? 16.0 : (width < 1200 ? 24.0 : 32.0);
+    return EdgeInsets.symmetric(
+      horizontal: getScaledWidth(context, basePadding),
+      vertical: getScaledHeight(context, basePadding),
+    );
+  }
+
+  /// Returns responsive horizontal padding
+  static EdgeInsets getResponsiveHorizontalPadding(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final basePadding = width < 600 ? 16.0 : (width < 1200 ? 24.0 : 32.0);
+    return EdgeInsets.symmetric(
+      horizontal: getScaledWidth(context, basePadding),
+    );
+  }
+
+  /// Returns responsive vertical padding
+  static EdgeInsets getResponsiveVerticalPadding(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final basePadding = width < 600 ? 16.0 : (width < 1200 ? 24.0 : 32.0);
+    return EdgeInsets.symmetric(
+      vertical: getScaledHeight(context, basePadding),
+    );
+  }
+
+  /// Returns responsive font size
+  static double getResponsiveFontSize(BuildContext context, double baseSize) {
+    final width = MediaQuery.of(context).size.width;
+    final scale = width < 600 ? 1.0 : (width < 1200 ? 1.1 : 1.2);
+    return getScaledSize(context, baseSize * scale);
+  }
+
+  /// Returns responsive spacing (for SizedBox height/width)
+  static double getResponsiveSpacing(BuildContext context, double baseSpacing) {
+    return getScaledSize(context, baseSpacing);
+  }
+
+  /// Returns responsive border radius
+  static double getResponsiveRadius(BuildContext context, double baseRadius) {
+    return getScaledSize(context, baseRadius);
+  }
+
+  /// Returns responsive icon size
+  static double getResponsiveIconSize(BuildContext context, double baseSize) {
+    return getScaledSize(context, baseSize);
+  }
+
+  /// Returns the scale factor for the current device
+  static double getScaleFactor(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final widthScale = screenWidth / referenceWidth;
+    final heightScale = screenHeight / referenceHeight;
+    return widthScale < heightScale ? widthScale : heightScale;
+  }
+
+  /// Returns true if the device is a tablet or larger
+  static bool isTablet(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    return width >= 600;
+  }
+
+  /// Returns true if the device is a desktop or larger
+  static bool isDesktop(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    return width >= 1200;
+  }
+
+  /// Returns true if the device is mobile
+  static bool isMobile(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    return width < 600;
+  }
 }

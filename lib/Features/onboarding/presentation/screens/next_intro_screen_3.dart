@@ -150,7 +150,7 @@ class _NextIntroScreen3State extends State<NextIntroScreen3> {
                   const SizedBox(height: 12),
                   _buildOption(
                     'Boost Endurance',
-                    'Improve stamina and endure for longer',
+                    'Improve stamina and endurance',
                     null,
                     index: 2,
                     customIcon: Image.asset(

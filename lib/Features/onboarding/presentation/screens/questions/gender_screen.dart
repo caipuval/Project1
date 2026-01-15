@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fitness_app/Features/onboarding/presentation/screens/next_intro_screen.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/signin.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class GenderScreen extends StatefulWidget {

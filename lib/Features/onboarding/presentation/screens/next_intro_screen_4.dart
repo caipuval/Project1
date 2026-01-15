@@ -261,7 +261,7 @@ class _NextIntroScreen4State extends State<NextIntroScreen4> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        'This helps us personalize your plan.',
+                        'This helps us personalize your plan!',
                         style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w400,
@@ -274,46 +274,6 @@ class _NextIntroScreen4State extends State<NextIntroScreen4> {
                   ),
                 ),
                 const SizedBox(height: 148.41),
-                // Weight and Height headers
-                Row(
-                  children: [
-                    // Weight label
-                    Container(
-                      width: (MediaQuery.of(context).size.width - 52) / 3,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 44.85),
-                        child: Text(
-                          'Weight',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey[800],
-                            fontFamily: '.SF Pro Display',
-                          ),
-                        ),
-                      ),
-                    ),
-                    Container(width: 4),
-                    // Height label
-                    Container(
-                      width: (MediaQuery.of(context).size.width - 52) * 2 / 3,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 126.72),
-                        child: Text(
-                          'Height',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey[800],
-                            fontFamily: '.SF Pro Display',
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
               ],
             ),
           ),
@@ -367,7 +327,38 @@ class _NextIntroScreen4State extends State<NextIntroScreen4> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Weight and Height headers
+                // Weight and Height labels - properly positioned above pickers
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Weight',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.grey[800],
+                          fontFamily: '.SF Pro Display',
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 5.6),
+                    Expanded(
+                      child: Text(
+                        'Height',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.grey[800],
+                          fontFamily: '.SF Pro Display',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                // Weight and Height pickers
                 Row(
                   children: [
                     // Weight picker

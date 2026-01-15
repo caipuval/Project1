@@ -62,7 +62,7 @@ class _GymGoalsScreenState extends State<GymGoalsScreen> {
             const SizedBox(height: 12),
             _buildGoalOption(
               'Boost Endurance',
-              'Improve stamina and endure for longer',
+              'Improve stamina and endurance',
               Icons.directions_run,
             ),
             const Spacer(),

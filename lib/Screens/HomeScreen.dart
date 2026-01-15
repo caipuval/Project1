@@ -7,6 +7,7 @@ import 'package:health/health.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flip_card/flip_card.dart';
 import 'dart:async';
+import '../core/utils/device_size_adapter.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -138,23 +139,25 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               // Header
               Padding(
-                padding: const EdgeInsets.all(16.0),
+                padding: DeviceSizeAdapter.getResponsiveHorizontalPadding(context),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       'Fitness App',
                       style: TextStyle(
-                        fontSize: 24,
+                        fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 24),
                         fontWeight: FontWeight.bold,
                         fontFamily: 'SF Pro Display',
                       ),
                     ),
                     CircleAvatar(
+                      radius: DeviceSizeAdapter.getScaledSize(context, 20),
                       backgroundColor: Colors.grey[200],
                       child: Icon(
                         Icons.person,
                         color: Colors.black,
+                        size: DeviceSizeAdapter.getResponsiveIconSize(context, 24),
                       ),
                     ),
                   ],
@@ -163,7 +166,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Health stats card
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                padding: DeviceSizeAdapter.getResponsiveHorizontalPadding(context),
                 child: FlipCard(
                   direction: FlipDirection.HORIZONTAL,
                   front: _buildStepsCard(),
@@ -171,15 +174,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-              SizedBox(height: 24),
+              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 24)),
 
               // Section title
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                padding: DeviceSizeAdapter.getResponsiveHorizontalPadding(context),
                 child: Text(
                   'Quick Actions',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 18),
                     fontWeight: FontWeight.bold,
                     fontFamily: 'SF Pro Display',
                   ),
@@ -188,8 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Workout history card
               Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0, vertical: 16.0),
+                padding: DeviceSizeAdapter.getResponsivePadding(context),
                 child: InkWell(
                   onTap: () {
                     Navigator.push(
@@ -201,7 +203,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 16)),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.05),
@@ -211,23 +213,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.all(16.0),
+                      padding: DeviceSizeAdapter.getResponsivePadding(context),
                       child: Row(
                         children: [
                           Container(
-                            width: 50,
-                            height: 50,
+                            width: DeviceSizeAdapter.getScaledSize(context, 50),
+                            height: DeviceSizeAdapter.getScaledSize(context, 50),
                             decoration: BoxDecoration(
                               color: Colors.grey[200],
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 12)),
                             ),
                             child: Icon(
                               Icons.history,
                               color: Colors.black,
-                              size: 28,
+                              size: DeviceSizeAdapter.getResponsiveIconSize(context, 28),
                             ),
                           ),
-                          SizedBox(width: 16),
+                          SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 16)),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,16 +237,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                 Text(
                                   'Workout History',
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                                     fontWeight: FontWeight.bold,
                                     fontFamily: 'SF Pro Display',
                                   ),
                                 ),
-                                SizedBox(height: 4),
+                                SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 4)),
                                 Text(
                                   'View your workout records',
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                                     color: Colors.grey[600],
                                     fontFamily: 'SF Pro Display',
                                   ),
@@ -255,7 +257,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Icon(
                             Icons.arrow_forward_ios,
                             color: Colors.grey[400],
-                            size: 16,
+                            size: DeviceSizeAdapter.getResponsiveIconSize(context, 16),
                           ),
                         ],
                       ),
@@ -266,8 +268,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Track running card
               Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0, vertical: 16.0),
+                padding: DeviceSizeAdapter.getResponsivePadding(context),
                 child: InkWell(
                   onTap: () {
                     Navigator.push(
@@ -278,7 +279,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 16)),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.05),
@@ -288,23 +289,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.all(16.0),
+                      padding: DeviceSizeAdapter.getResponsivePadding(context),
                       child: Row(
                         children: [
                           Container(
-                            width: 50,
-                            height: 50,
+                            width: DeviceSizeAdapter.getScaledSize(context, 50),
+                            height: DeviceSizeAdapter.getScaledSize(context, 50),
                             decoration: BoxDecoration(
                               color: Colors.grey[200],
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 12)),
                             ),
                             child: Icon(
                               Icons.directions_run,
                               color: Colors.black,
-                              size: 28,
+                              size: DeviceSizeAdapter.getResponsiveIconSize(context, 28),
                             ),
                           ),
-                          SizedBox(width: 16),
+                          SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 16)),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -312,16 +313,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                 Text(
                                   'Track Running',
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                                     fontWeight: FontWeight.bold,
                                     fontFamily: 'SF Pro Display',
                                   ),
                                 ),
-                                SizedBox(height: 4),
+                                SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 4)),
                                 Text(
                                   'Log your running workouts',
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                                     color: Colors.grey[600],
                                     fontFamily: 'SF Pro Display',
                                   ),
@@ -332,7 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Icon(
                             Icons.arrow_forward_ios,
                             color: Colors.grey[400],
-                            size: 16,
+                            size: DeviceSizeAdapter.getResponsiveIconSize(context, 16),
                           ),
                         ],
                       ),
@@ -343,8 +344,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Food analysis card
               Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0, vertical: 16.0),
+                padding: DeviceSizeAdapter.getResponsivePadding(context),
                 child: InkWell(
                   onTap: () {
                     Navigator.push(
@@ -355,7 +355,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 16)),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.05),
@@ -365,23 +365,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.all(16.0),
+                      padding: DeviceSizeAdapter.getResponsivePadding(context),
                       child: Row(
                         children: [
                           Container(
-                            width: 50,
-                            height: 50,
+                            width: DeviceSizeAdapter.getScaledSize(context, 50),
+                            height: DeviceSizeAdapter.getScaledSize(context, 50),
                             decoration: BoxDecoration(
                               color: Colors.grey[200],
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 12)),
                             ),
                             child: Icon(
                               Icons.food_bank,
                               color: Colors.black,
-                              size: 28,
+                              size: DeviceSizeAdapter.getResponsiveIconSize(context, 28),
                             ),
                           ),
-                          SizedBox(width: 16),
+                          SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 16)),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -389,16 +389,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                 Text(
                                   'Food Analysis',
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                                     fontWeight: FontWeight.bold,
                                     fontFamily: 'SF Pro Display',
                                   ),
                                 ),
-                                SizedBox(height: 4),
+                                SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 4)),
                                 Text(
                                   'Track your meals and nutrition',
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                                     color: Colors.grey[600],
                                     fontFamily: 'SF Pro Display',
                                   ),
@@ -409,7 +409,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Icon(
                             Icons.arrow_forward_ios,
                             color: Colors.grey[400],
-                            size: 16,
+                            size: DeviceSizeAdapter.getResponsiveIconSize(context, 16),
                           ),
                         ],
                       ),
@@ -425,8 +425,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildStepsCard() {
+    return LayoutBuilder(
+      builder: (context, constraints) {
     return Container(
-      height: 180,
+          height: DeviceSizeAdapter.getScaledHeight(context, 180),
       width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -434,7 +436,7 @@ class _HomeScreenState extends State<HomeScreen> {
           end: Alignment.bottomRight,
           colors: [Colors.blue[400]!, Colors.blue[800]!],
         ),
-        borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 16)),
         boxShadow: [
           BoxShadow(
             color: Colors.blue.withValues(alpha: 0.3),
@@ -446,16 +448,16 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Stack(
         children: [
           Positioned(
-            right: -20,
-            bottom: -20,
+                right: DeviceSizeAdapter.getScaledWidth(context, -20),
+                bottom: DeviceSizeAdapter.getScaledHeight(context, -20),
             child: Icon(
               Icons.directions_walk,
-              size: 150,
+                  size: DeviceSizeAdapter.getResponsiveIconSize(context, 150),
               color: Colors.white.withValues(alpha: 0.2),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(20.0),
+                padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.all(20)),
             child: _isLoading
                 ? Center(
                     child: CircularProgressIndicator(
@@ -473,16 +475,16 @@ class _HomeScreenState extends State<HomeScreen> {
                             'Daily Steps',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 16,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          SizedBox(height: 8),
+                              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 8)),
                           Text(
                             _steps.toString(),
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 32,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 32),
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -494,7 +496,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             _isAuthorized ? 'From Health App' : 'Estimated',
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.8),
-                              fontSize: 14,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                             ),
                           ),
                           Spacer(),
@@ -502,13 +504,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             'Tap to flip',
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.8),
-                              fontSize: 12,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 12),
                             ),
                           ),
                           Icon(
                             Icons.swap_horiz,
                             color: Colors.white.withValues(alpha: 0.8),
-                            size: 16,
+                                size: DeviceSizeAdapter.getResponsiveIconSize(context, 16),
                           ),
                         ],
                       ),
@@ -517,12 +519,16 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+        );
+      },
     );
   }
 
   Widget _buildCaloriesCard() {
+    return LayoutBuilder(
+      builder: (context, constraints) {
     return Container(
-      height: 180,
+          height: DeviceSizeAdapter.getScaledHeight(context, 180),
       width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -530,7 +536,7 @@ class _HomeScreenState extends State<HomeScreen> {
           end: Alignment.bottomRight,
           colors: [Colors.orange[400]!, Colors.red[600]!],
         ),
-        borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 16)),
         boxShadow: [
           BoxShadow(
             color: Colors.orange.withValues(alpha: 0.3),
@@ -542,16 +548,16 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Stack(
         children: [
           Positioned(
-            right: -20,
-            bottom: -20,
+                right: DeviceSizeAdapter.getScaledWidth(context, -20),
+                bottom: DeviceSizeAdapter.getScaledHeight(context, -20),
             child: Icon(
               Icons.local_fire_department,
-              size: 150,
+                  size: DeviceSizeAdapter.getResponsiveIconSize(context, 150),
               color: Colors.white.withValues(alpha: 0.2),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(20.0),
+                padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.all(20)),
             child: _isLoading
                 ? Center(
                     child: CircularProgressIndicator(
@@ -569,16 +575,16 @@ class _HomeScreenState extends State<HomeScreen> {
                             'Active Calories',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 16,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          SizedBox(height: 8),
+                              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 8)),
                           Text(
                             '${_calories.toStringAsFixed(1)} kcal',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 32,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 32),
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -590,7 +596,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             _isAuthorized ? 'From Health App' : 'Estimated',
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.8),
-                              fontSize: 14,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                             ),
                           ),
                           Spacer(),
@@ -598,13 +604,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             'Tap to flip',
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.8),
-                              fontSize: 12,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 12),
                             ),
                           ),
                           Icon(
                             Icons.swap_horiz,
                             color: Colors.white.withValues(alpha: 0.8),
-                            size: 16,
+                                size: DeviceSizeAdapter.getResponsiveIconSize(context, 16),
                           ),
                         ],
                       ),
@@ -613,6 +619,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+        );
+      },
     );
   }
 }

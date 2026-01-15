@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/questions/weight_goal_screen.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/calculation_screen.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/gestures.dart';
+import 'dart:math' as math;
+import 'package:fitness_app/Features/onboarding/presentation/screens/speed_screen.dart';
+import 'package:fitness_app/Features/onboarding/presentation/screens/gender_selection_screen.dart';
 
-// Wrapper screen that adapts WeightGoalScreen to accept additional parameters
-class WeightGoalCopyScreen extends StatelessWidget {
+class WeightGoalCopyScreen extends StatefulWidget {
   final bool isMetric;
   final int initialWeight;
   final String? selectedGoal;
@@ -13,34 +15,468 @@ class WeightGoalCopyScreen extends StatelessWidget {
   final String? gymGoal;
 
   const WeightGoalCopyScreen({
-    Key? key,
+    super.key,
     required this.isMetric,
     required this.initialWeight,
-    this.selectedGoal,
+    required this.selectedGoal,
     required this.gender,
     required this.heightInCm,
     required this.birthDate,
     this.gymGoal,
-  }) : super(key: key);
+  });
+
+  @override
+  State<WeightGoalCopyScreen> createState() => _WeightGoalCopyScreenState();
+}
+
+class _WeightGoalCopyScreenState extends State<WeightGoalCopyScreen> {
+  late double currentWeight;
+  late double initialWeight;
+  late final double minWeight;
+  late final double maxWeight;
+  double _dragAccumulator = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    initialWeight = widget.initialWeight.toDouble();
+    currentWeight = initialWeight;
+    if (widget.isMetric) {
+      minWeight = 0;
+      maxWeight = 350;
+    } else {
+      minWeight = 0;
+      maxWeight = 700;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    // If a goal is already selected, go directly to calculation
-    if (selectedGoal != null && selectedGoal!.toLowerCase().contains('maintain')) {
-      return CalculationScreen(
-        isMetric: isMetric,
-        initialWeight: initialWeight,
-        dreamWeight: initialWeight,
-        isGaining: false,
-        speedValue: 0,
-        gender: gender,
-        heightInCm: heightInCm,
-        birthDate: birthDate,
-        gymGoal: gymGoal ?? 'Maintain',
-      );
+    return RawKeyboardListener(
+      focusNode: FocusNode(),
+      autofocus: true,
+      onKey: _handleKeyPress,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: Stack(
+          children: [
+            // Background gradient
+            Container(
+              width: double.infinity,
+              height: double.infinity,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.white,
+                    Colors.grey[100]!.withOpacity(0.9),
+                  ],
+                ),
+              ),
+            ),
+
+            // Header content
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: MediaQuery.of(context).size.height * 0.07),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Row(
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.arrow_back,
+                              color: Colors.black, size: 24),
+                          onPressed: () {
+                            Navigator.pushReplacement(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder:
+                                    (context, animation1, animation2) =>
+                                        GenderSelectionScreen(
+                                  isMetric: widget.isMetric,
+                                  initialWeight: widget.initialWeight,
+                                  selectedGender: widget.gender,
+                                  heightInCm: widget.heightInCm,
+                                  birthDate: widget.birthDate,
+                                  gymGoal: widget.gymGoal,
+                                ),
+                                transitionDuration: Duration.zero,
+                                reverseTransitionDuration: Duration.zero,
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 40),
+                            child: const LinearProgressIndicator(
+                              value: 10 / 13,
+                              minHeight: 2,
+                              backgroundColor: Color(0xFFE5E5EA),
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.black),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 21.2),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'What\'s your dream weight?',
+                          style: TextStyle(
+                            fontSize: 34,
+                            fontWeight: FontWeight.w700,
+                            height: 1.21,
+                            fontFamily: '.SF Pro Display',
+                            letterSpacing: -0.5,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          'This helps us plan your calorie intake.',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w400,
+                            height: 1.3,
+                            fontFamily: '.SF Pro Display',
+                            color: Colors.grey[600],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Dream weight display and ruler
+            Positioned(
+              top: MediaQuery.of(context).size.height * 0.454,
+              left: 0,
+              right: 0,
+              child: Column(
+                children: [
+                  const Text(
+                    'Dream Weight',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: '.SF Pro Display',
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${currentWeight.toInt()} ${widget.isMetric ? 'kg' : 'lb'}',
+                    style: const TextStyle(
+                      fontSize: 23,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: '.SF Pro Display',
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 7),
+                  SizedBox(
+                    height: 84,
+                    width: MediaQuery.of(context).size.width,
+                    child: Listener(
+                      onPointerSignal: (pointerSignal) {
+                        if (pointerSignal is PointerScrollEvent) {
+                          setState(() {
+                            double scrollDelta = pointerSignal.scrollDelta.dy;
+                            if (scrollDelta > 0 && currentWeight > minWeight) {
+                              currentWeight =
+                                  math.max(currentWeight - 1, minWeight);
+                            } else if (scrollDelta < 0 &&
+                                currentWeight < maxWeight) {
+                              currentWeight =
+                                  math.min(currentWeight + 1, maxWeight);
+                            }
+                          });
+                        }
+                      },
+                      child: GestureDetector(
+                        onHorizontalDragUpdate: (details) {
+                          setState(() {
+                            _dragAccumulator += details.delta.dx;
+                            double tickWidth =
+                                MediaQuery.of(context).size.width / 40;
+
+                            if (_dragAccumulator.abs() >= tickWidth) {
+                              int change =
+                                  (_dragAccumulator ~/ tickWidth).toInt();
+                              double newWeight = currentWeight - change;
+
+                              if (newWeight < minWeight) {
+                                newWeight = minWeight;
+                              } else if (newWeight > maxWeight) {
+                                newWeight = maxWeight;
+                              }
+
+                              currentWeight = newWeight;
+                              _dragAccumulator = _dragAccumulator % tickWidth;
+                            }
+                          });
+                        },
+                        child: Stack(
+                          children: [
+                            // Ruler
+                            CustomPaint(
+                              size: Size(
+                                  MediaQuery.of(context).size.width + 58, 72),
+                              painter: InfiniteRulerPainter(
+                                scrollOffset: -(currentWeight - initialWeight) *
+                                    (MediaQuery.of(context).size.width / 40),
+                                tickSpacing:
+                                    MediaQuery.of(context).size.width / 40,
+                              ),
+                            ),
+
+                            // Lines and highlight
+                            Center(
+                              child: SizedBox(
+                                width: MediaQuery.of(context).size.width,
+                                height: 84,
+                                child: Stack(
+                                  children: [
+                                    // Gray line (initial weight)
+                                    Positioned(
+                                      left: MediaQuery.of(context).size.width /
+                                              2 -
+                                          (currentWeight - initialWeight) *
+                                              (MediaQuery.of(context)
+                                                      .size
+                                                      .width /
+                                                  40),
+                                      top: 18,
+                                      child: Container(
+                                        width: 2.0,
+                                        height: 36.0,
+                                        color: Colors.grey.withOpacity(0.3),
+                                      ),
+                                    ),
+                                    // Black line (dream weight)
+                                    Positioned(
+                                      left:
+                                          MediaQuery.of(context).size.width / 2,
+                                      top: 18,
+                                      child: Container(
+                                        width: 2.0,
+                                        height: 36.0,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                    // Highlight between lines
+                                    Positioned(
+                                      left: math.min(
+                                        MediaQuery.of(context).size.width / 2,
+                                        MediaQuery.of(context).size.width / 2 -
+                                            (currentWeight - initialWeight) *
+                                                (MediaQuery.of(context)
+                                                        .size
+                                                        .width /
+                                                    40),
+                                      ),
+                                      width: ((currentWeight - initialWeight) *
+                                              (MediaQuery.of(context)
+                                                      .size
+                                                      .width /
+                                                  40))
+                                          .abs(),
+                                      top: 18,
+                                      height: 36.0,
+                                      child: Container(
+                                        color: Colors.grey.withOpacity(0.3),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // White box at bottom
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: MediaQuery.of(context).size.height * 0.148887,
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.zero,
+                ),
+              ),
+            ),
+
+            // Continue button
+            Positioned(
+              left: 24,
+              right: 24,
+              bottom: MediaQuery.of(context).size.height * 0.06,
+              child: Container(
+                width: double.infinity,
+                height: MediaQuery.of(context).size.height * 0.0689,
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                child: TextButton(
+                  onPressed: () {
+                    if (!mounted) return;
+                    
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => SpeedScreen(
+                          isMetric: widget.isMetric,
+                          initialWeight: widget.initialWeight,
+                          dreamWeight: currentWeight.toInt(),
+                          isGaining: widget.selectedGoal == 'Gain weight',
+                          gender: widget.gender,
+                          heightInCm: widget.heightInCm,
+                          birthDate: widget.birthDate,
+                          gymGoal: widget.gymGoal,
+                        ),
+                      ),
+                    );
+                  },
+                  child: const Text(
+                    'Continue',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: '.SF Pro Display',
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // Current weight text
+            Positioned(
+              left: MediaQuery.of(context).size.width / 2 -
+                  (currentWeight - initialWeight) *
+                      (MediaQuery.of(context).size.width / 40) -
+                  50,
+              top: MediaQuery.of(context).size.height * 0.454 + 137,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'Current Weight',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.grey,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: '.SF Pro Display',
+                    ),
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    '${initialWeight.toInt()} ${widget.isMetric ? 'kg' : 'lb'}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: Colors.grey,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: '.SF Pro Display',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _handleKeyPress(RawKeyEvent event) {
+    if (event is RawKeyDownEvent) {
+      if (event.logicalKey == LogicalKeyboardKey.arrowLeft) {
+        setState(() {
+          if (currentWeight > minWeight) {
+            currentWeight--;
+          }
+        });
+      } else if (event.logicalKey == LogicalKeyboardKey.arrowRight) {
+        setState(() {
+          if (currentWeight < maxWeight) {
+            currentWeight++;
+          }
+        });
+      }
     }
-    
-    // Otherwise use the regular weight goal screen
-    return const WeightGoalScreen();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+}
+
+class InfiniteRulerPainter extends CustomPainter {
+  final double scrollOffset;
+  final double tickSpacing;
+
+  InfiniteRulerPainter({
+    required this.scrollOffset,
+    required this.tickSpacing,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.grey[300]!
+      ..strokeWidth = 1;
+
+    final baseOffset = scrollOffset % size.width;
+
+    for (int screen = -1; screen <= 1; screen++) {
+      final screenOffset = baseOffset + (screen * size.width);
+
+      for (int i = -20; i <= (size.width / tickSpacing + 20).ceil(); i++) {
+        final x = screenOffset + (i * tickSpacing);
+
+        if (x >= -size.width && x <= size.width * 2) {
+          final height = (i % 5 == 0) ? 36.0 : 24.0;
+          final y = (size.height - height) / 2;
+
+          canvas.drawLine(
+            Offset(x, y),
+            Offset(x, y + height),
+            paint,
+          );
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(InfiniteRulerPainter oldDelegate) {
+    return scrollOffset != oldDelegate.scrollOffset;
   }
 }

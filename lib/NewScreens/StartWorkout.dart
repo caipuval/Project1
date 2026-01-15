@@ -5,6 +5,7 @@ import '../WorkoutSession/WeightLiftingActive.dart';
 import 'package:provider/provider.dart';
 import '../WorkoutSession/WorkoutSessionProvider.dart';
 import '../Screens/WeightLifting.dart';
+import '../core/utils/device_size_adapter.dart';
 
 class StartWorkoutScreen extends StatelessWidget {
   const StartWorkoutScreen({Key? key}) : super(key: key);
@@ -34,12 +35,12 @@ class StartWorkoutScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 29).copyWith(top: 16, bottom: 8.5),
+                    padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29).copyWith(top: 16, bottom: 8.5)),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         IconButton(
-                          icon: const Icon(Icons.arrow_back, color: Colors.black, size: 24),
+                          icon: Icon(Icons.arrow_back, color: Colors.black, size: DeviceSizeAdapter.getResponsiveIconSize(context, 24)),
                           onPressed: () {
                             Navigator.pop(context);
                           },
@@ -49,14 +50,14 @@ class StartWorkoutScreen extends StatelessWidget {
                         Text(
                           'Start Workout',
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 24),
                             fontWeight: FontWeight.bold,
                             fontFamily: 'SF Pro Display',
                             color: Colors.black,
                             decoration: TextDecoration.none,
                           ),
                         ),
-                        SizedBox(width: 24),
+                        SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 24)),
                       ],
                     ),
                   ),
@@ -68,67 +69,67 @@ class StartWorkoutScreen extends StatelessWidget {
             children: [
               // Divider line
               Container(
-                margin: EdgeInsets.symmetric(horizontal: 29),
-                height: 0.5,
+                margin: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29)),
+                height: DeviceSizeAdapter.getScaledHeight(context, 0.5),
                 color: Color(0xFFBDBDBD),
               ),
               // Stats Row
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 29, vertical: 20),
+                padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29, vertical: 20)),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _buildStat('Duration', '0'),
-                    _buildStat('Volume', '0'),
-                    _buildStat('PRs', '0'),
+                    _buildStat(context, 'Duration', '0'),
+                    _buildStat(context, 'Volume', '0'),
+                    _buildStat(context, 'PRs', '0'),
                   ],
                 ),
               ),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: 29),
-                height: 0.5,
+                margin: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29)),
+                height: DeviceSizeAdapter.getScaledHeight(context, 0.5),
                 color: Color(0xFFBDBDBD),
               ),
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 29),
+                  padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29)),
                   child: Column(
                     children: [
-                      SizedBox(height: 20),
-                      SizedBox(height: 40),
+                      SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 20)),
+                      SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 40)),
                       // Dumbbell Icon
                       Image.asset(
                         'assets/images/dumbbell.png',
-                        width: 48,
-                        height: 48,
+                        width: DeviceSizeAdapter.getResponsiveIconSize(context, 48),
+                        height: DeviceSizeAdapter.getResponsiveIconSize(context, 48),
                         fit: BoxFit.contain,
                       ),
-                      SizedBox(height: 12),
+                      SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 12)),
                       // Get Started Text
                       Text(
                         'Get Started',
                         style: TextStyle(
-                          fontSize: 24,
+                          fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 24),
                           fontWeight: FontWeight.bold,
                           color: Colors.black,
                           fontFamily: 'SF Pro Display',
                         ),
                       ),
-                      SizedBox(height: 8),
+                      SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 8)),
                       // Subtitle Text
                       Text(
                         'Add an exercise to get started',
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                           color: Colors.grey[600],
                           fontFamily: 'SF Pro Display',
                         ),
                       ),
-                      SizedBox(height: 24),
+                      SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 24)),
                       // Add Exercise Button
                       Container(
                         width: double.infinity,
-                        height: 48,
+                        height: DeviceSizeAdapter.getScaledHeight(context, 48),
                         child: ElevatedButton(
                           onPressed: () async {
                             final result = await Navigator.push(
@@ -151,7 +152,7 @@ class StartWorkoutScreen extends StatelessWidget {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.black,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(24),
+                              borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 24)),
                             ),
                             elevation: 0,
                           ),
@@ -160,15 +161,15 @@ class StartWorkoutScreen extends StatelessWidget {
                             children: [
                               Image.asset(
                                 'assets/images/add.png',
-                                width: 20,
-                                height: 20,
+                                width: DeviceSizeAdapter.getResponsiveIconSize(context, 20),
+                                height: DeviceSizeAdapter.getResponsiveIconSize(context, 20),
                                 color: Colors.white,
                               ),
-                              SizedBox(width: 8),
+                              SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 8)),
                               Text(
                                 'Add Exercise',
                                 style: TextStyle(
-                                  fontSize: 16,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                                   color: Colors.white,
                                   fontFamily: 'SF Pro Display',
                                 ),
@@ -177,16 +178,16 @@ class StartWorkoutScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      SizedBox(height: 20),
+                      SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 20)),
                       Row(
                         children: [
                           // Discard Button
                           Expanded(
                             child: Container(
-                              height: 48,
+                              height: DeviceSizeAdapter.getScaledHeight(context, 48),
                               decoration: BoxDecoration(
                                 color: Colors.white,
-                                borderRadius: BorderRadius.circular(15),
+                                borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withValues(alpha: 0.05),
@@ -205,14 +206,14 @@ class StartWorkoutScreen extends StatelessWidget {
                                       builder: (context) => Dialog(
                                         backgroundColor: Colors.transparent,
                                         elevation: 0,
-                                        insetPadding: EdgeInsets.symmetric(horizontal: 24),
+                                        insetPadding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 24)),
                                         child: Center(
                                           child: Container(
-                                            width: 338,
-                                            padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                                            width: DeviceSizeAdapter.getScaledWidth(context, 338),
+                                            padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 24, vertical: 24)),
                                             decoration: BoxDecoration(
                                               color: Colors.white,
-                                              borderRadius: BorderRadius.circular(20),
+                                              borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 20)),
                                               boxShadow: [
                                                 BoxShadow(
                                                   color: Colors.black.withValues(alpha: 0.08),
@@ -227,18 +228,18 @@ class StartWorkoutScreen extends StatelessWidget {
                                                 Text(
                                                   'Discard Workout?',
                                                   style: TextStyle(
-                                                    fontSize: 21,
+                                                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 21),
                                                     fontWeight: FontWeight.bold,
                                                     fontFamily: 'SF Pro Display',
                                                     color: Colors.black,
                                                   ),
                                                   textAlign: TextAlign.center,
                                                 ),
-                                                SizedBox(height: 24),
+                                                SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 24)),
                                                 InkWell(
                                                   onTap: () => Navigator.of(context).pop(true),
                                                   child: Padding(
-                                                    padding: EdgeInsets.symmetric(horizontal: 24),
+                                                    padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 24)),
                                                     child: Row(
                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                       children: [
@@ -246,7 +247,7 @@ class StartWorkoutScreen extends StatelessWidget {
                                                           'Discard',
                                                           style: TextStyle(
                                                             color: Color(0xFFFF3B30),
-                                                            fontSize: 16,
+                                                            fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                                                             fontWeight: FontWeight.w500,
                                                             fontFamily: 'SF Pro Display',
                                                           ),
@@ -255,11 +256,11 @@ class StartWorkoutScreen extends StatelessWidget {
                                                     ),
                                                   ),
                                                 ),
-                                                SizedBox(height: 16),
+                                                SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 16)),
                                                 InkWell(
                                                   onTap: () => Navigator.of(context).pop(false),
                                                   child: Padding(
-                                                    padding: EdgeInsets.symmetric(horizontal: 24),
+                                                    padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 24)),
                                                     child: Row(
                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                       children: [
@@ -267,7 +268,7 @@ class StartWorkoutScreen extends StatelessWidget {
                                                           'Cancel',
                                                           style: TextStyle(
                                                             color: Color(0xFF8E8E93),
-                                                            fontSize: 16,
+                                                            fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                                                             fontWeight: FontWeight.w500,
                                                             fontFamily: 'SF Pro Display',
                                                           ),
@@ -287,24 +288,24 @@ class StartWorkoutScreen extends StatelessWidget {
                                       Navigator.pop(context);
                                     }
                                   },
-                                  borderRadius: BorderRadius.circular(15),
+                                  borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                   child: Padding(
-                                    padding: EdgeInsets.symmetric(horizontal: 20),
+                                    padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 20)),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         Image.asset(
                                           'assets/images/trashcan.png',
-                                          width: 20,
-                                          height: 20,
+                                          width: DeviceSizeAdapter.getResponsiveIconSize(context, 20),
+                                          height: DeviceSizeAdapter.getResponsiveIconSize(context, 20),
                                           color: Color(0xFFFF3B30),
                                         ),
-                                        SizedBox(width: 8),
+                                        SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 8)),
                                         Text(
                                           'Discard',
                                           style: TextStyle(
                                             color: Color(0xFFFF3B30),
-                                            fontSize: 16,
+                                            fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                                             fontWeight: FontWeight.w500,
                                             fontFamily: 'SF Pro Display',
                                           ),
@@ -316,14 +317,14 @@ class StartWorkoutScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          SizedBox(width: 16),
+                          SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 16)),
                           // Finish Button
                           Expanded(
                             child: Container(
-                              height: 48,
+                              height: DeviceSizeAdapter.getScaledHeight(context, 48),
                               decoration: BoxDecoration(
                                 color: Colors.white,
-                                borderRadius: BorderRadius.circular(15),
+                                borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withValues(alpha: 0.05),
@@ -338,10 +339,9 @@ class StartWorkoutScreen extends StatelessWidget {
                                   onTap: () {
                                     debugPrint('Finish tapped');
                                   },
-                                  borderRadius: BorderRadius.circular(15),
+                                  borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                   child: Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 20),
+                                    padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 20)),
                                     child: Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
@@ -350,7 +350,7 @@ class StartWorkoutScreen extends StatelessWidget {
                                           'Settings',
                                           style: TextStyle(
                                             color: Colors.black,
-                                            fontSize: 16,
+                                            fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                                             fontWeight: FontWeight.w500,
                                             fontFamily: 'SF Pro Display',
                                           ),
@@ -364,7 +364,7 @@ class StartWorkoutScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 24),
+                      SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 24)),
                     ],
                   ),
                 ),
@@ -376,23 +376,23 @@ class StartWorkoutScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStat(String label, String value) {
+  Widget _buildStat(BuildContext context, String label, String value) {
     return Column(
       children: [
         Text(
           value,
           style: TextStyle(
-            fontSize: 16,
+            fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
             fontWeight: FontWeight.w500,
             color: Colors.black,
             fontFamily: 'SF Pro Display',
           ),
         ),
-        SizedBox(height: 4),
+        SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 4)),
         Text(
           label,
           style: TextStyle(
-            fontSize: 14,
+            fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
             color: Colors.grey[600],
             fontFamily: 'SF Pro Display',
           ),

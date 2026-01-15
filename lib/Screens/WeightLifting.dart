@@ -6,6 +6,7 @@ import '../NewScreens/ChooseWorkout.dart';
 import '../Widgets/WorkoutSessionBanner.dart';
 import '../WorkoutSession/WorkoutSessionProvider.dart';
 import 'package:provider/provider.dart';
+import '../core/utils/device_size_adapter.dart';
 
 class WeightLifting extends StatefulWidget {
   const WeightLifting({Key? key}) : super(key: key);
@@ -47,12 +48,12 @@ class _WeightLiftingState extends State<WeightLifting> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 29).copyWith(top: 16, bottom: 8.5),
+                          padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29).copyWith(top: 16, bottom: 8.5)),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               IconButton(
-                                icon: const Icon(Icons.arrow_back, color: Colors.black, size: 24),
+                                icon: Icon(Icons.arrow_back, color: Colors.black, size: DeviceSizeAdapter.getResponsiveIconSize(context, 24)),
                                 onPressed: () {
                                   Navigator.of(context).pushReplacement(
                                     PageRouteBuilder(
@@ -87,14 +88,14 @@ class _WeightLiftingState extends State<WeightLifting> {
                               Text(
                                 'Weight Lifting',
                                 style: TextStyle(
-                                  fontSize: 24,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 24),
                                   fontWeight: FontWeight.bold,
                                   fontFamily: 'SF Pro Display',
                                   color: Colors.black,
                                   decoration: TextDecoration.none,
                                 ),
                               ),
-                              SizedBox(width: 24),
+                              SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 24)),
                             ],
                           ),
                         ),
@@ -106,35 +107,35 @@ class _WeightLiftingState extends State<WeightLifting> {
                   children: [
                     // Divider line
                     Container(
-                      margin: EdgeInsets.symmetric(horizontal: 29),
-                      height: 0.5,
+                      margin: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29)),
+                      height: DeviceSizeAdapter.getScaledHeight(context, 0.5),
                       color: Color(0xFFBDBDBD),
                     ),
                     Expanded(
                       child: SingleChildScrollView(
                         child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 29),
+                          padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29)),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              SizedBox(height: 20),
+                              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 20)),
                               // Quick Start Section
                               Text(
                                 'Quick Start',
                                 style: TextStyle(
-                                  fontSize: 22,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 22),
                                   fontWeight: FontWeight.bold,
                                   color: Colors.black,
                                   fontFamily: 'SF Pro Display',
                                 ),
                               ),
-                              SizedBox(height: 15),
+                              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 15)),
                               // Start Workout Button
                               Container(
                                 width: double.infinity,
                                 decoration: BoxDecoration(
                                   color: Colors.white,
-                                  borderRadius: BorderRadius.circular(15),
+                                  borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                   boxShadow: [
                                     BoxShadow(
                                       color: Colors.black.withValues(alpha: 0.05),
@@ -156,21 +157,21 @@ class _WeightLiftingState extends State<WeightLifting> {
                                         ),
                                       );
                                     },
-                                    borderRadius: BorderRadius.circular(15),
+                                    borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                     child: Padding(
-                                      padding: EdgeInsets.all(16),
+                                      padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.all(16)),
                                       child: Row(
                                         children: [
                                           Image.asset(
                                             'assets/images/add.png',
-                                            width: 20,
-                                            height: 20,
+                                            width: DeviceSizeAdapter.getResponsiveIconSize(context, 20),
+                                            height: DeviceSizeAdapter.getResponsiveIconSize(context, 20),
                                           ),
-                                          SizedBox(width: 12),
+                                          SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 12)),
                                           Text(
                                             'Start Workout',
                                             style: TextStyle(
-                                              fontSize: 14,
+                                              fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                                               fontWeight: FontWeight.w500,
                                               color: Colors.black,
                                               fontFamily: 'SF Pro Display',
@@ -182,27 +183,27 @@ class _WeightLiftingState extends State<WeightLifting> {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 29),
+                              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 29)),
                               // Routines Section
                               Text(
                                 'Routines',
                                 style: TextStyle(
-                                  fontSize: 22,
+                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 22),
                                   fontWeight: FontWeight.bold,
                                   color: Colors.black,
                                   fontFamily: 'SF Pro Display',
                                 ),
                               ),
-                              SizedBox(height: 15),
+                              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 15)),
                               // Routines Row
                               Row(
                                 children: [
                                   Expanded(
                                     child: Container(
-                                      height: 90,
+                                      height: DeviceSizeAdapter.getScaledHeight(context, 90),
                                       decoration: BoxDecoration(
                                         color: Colors.white,
-                                        borderRadius: BorderRadius.circular(15),
+                                        borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                         boxShadow: [
                                           BoxShadow(
                                             color: Colors.black.withValues(alpha: 0.05),
@@ -223,22 +224,22 @@ class _WeightLiftingState extends State<WeightLifting> {
                                               ),
                                             );
                                           },
-                                          borderRadius: BorderRadius.circular(15),
+                                          borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                           child: Column(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
                                             children: [
                                               Image.asset(
                                                 'assets/images/clipboard.png',
-                                                width: 28,
-                                                height: 28,
+                                                width: DeviceSizeAdapter.getResponsiveIconSize(context, 28),
+                                                height: DeviceSizeAdapter.getResponsiveIconSize(context, 28),
                                                 fit: BoxFit.contain,
                                               ),
-                                              SizedBox(height: 8),
+                                              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 8)),
                                               Text(
                                                 'Add Routine',
                                                 style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                                                   fontWeight: FontWeight.w500,
                                                   color: Colors.black,
                                                   fontFamily: 'SF Pro Display',
@@ -251,13 +252,13 @@ class _WeightLiftingState extends State<WeightLifting> {
                                       ),
                                     ),
                                   ),
-                                  SizedBox(width: 15),
+                                  SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 15)),
                                   Expanded(
                                     child: Container(
-                                      height: 90,
+                                      height: DeviceSizeAdapter.getScaledHeight(context, 90),
                                       decoration: BoxDecoration(
                                         color: Colors.white,
-                                        borderRadius: BorderRadius.circular(15),
+                                        borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                         boxShadow: [
                                           BoxShadow(
                                             color: Colors.black.withValues(alpha: 0.05),
@@ -272,22 +273,22 @@ class _WeightLiftingState extends State<WeightLifting> {
                                           onTap: () {
                                             // Handle routines for you
                                           },
-                                          borderRadius: BorderRadius.circular(15),
+                                          borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                           child: Column(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
                                             children: [
                                               Image.asset(
                                                 'assets/images/profile.png',
-                                                width: 28,
-                                                height: 28,
+                                                width: DeviceSizeAdapter.getResponsiveIconSize(context, 28),
+                                                height: DeviceSizeAdapter.getResponsiveIconSize(context, 28),
                                                 fit: BoxFit.contain,
                                               ),
-                                              SizedBox(height: 8),
+                                              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 8)),
                                               Text(
                                                 'Routines For You',
                                                 style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                                                   fontWeight: FontWeight.w500,
                                                   color: Colors.black,
                                                   fontFamily: 'SF Pro Display',
@@ -302,7 +303,7 @@ class _WeightLiftingState extends State<WeightLifting> {
                                   ),
                                 ],
                               ),
-                              SizedBox(height: 15),
+                              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 15)),
                               // My Routines Button
                               Align(
                                 alignment: Alignment.centerLeft,
@@ -313,32 +314,31 @@ class _WeightLiftingState extends State<WeightLifting> {
                                     });
                                   },
                                   child: Container(
-                                    height: 36,
+                                    height: DeviceSizeAdapter.getScaledHeight(context, 36),
                                     decoration: BoxDecoration(
                                       color: Color(0xFFEEEEEE),
-                                      borderRadius: BorderRadius.circular(20),
+                                      borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 20)),
                                     ),
                                     child: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 14, vertical: 6),
+                                      padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 14, vertical: 6)),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Text(
                                             'My Routines (1)',
                                             style: TextStyle(
-                                              fontSize: 13,
+                                              fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 13),
                                               fontWeight: FontWeight.w500,
                                               color: Colors.black,
                                               fontFamily: 'SF Pro Display',
                                             ),
                                           ),
-                                          SizedBox(width: 4),
+                                          SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 4)),
                                           Icon(
                                             _isRoutineExpanded
                                                 ? Icons.keyboard_arrow_up_rounded
                                                 : Icons.keyboard_arrow_down_rounded,
-                                            size: 18,
+                                            size: DeviceSizeAdapter.getResponsiveIconSize(context, 18),
                                             color: Colors.black,
                                           ),
                                         ],
@@ -348,12 +348,12 @@ class _WeightLiftingState extends State<WeightLifting> {
                                 ),
                               ),
                               if (_isRoutineExpanded) ...[
-                                SizedBox(height: 20),
+                                SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 20)),
                                 Container(
                                   width: double.infinity,
                                   decoration: BoxDecoration(
                                     color: Colors.white,
-                                    borderRadius: BorderRadius.circular(15),
+                                    borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
                                     boxShadow: [
                                       BoxShadow(
                                         color: Colors.black.withValues(alpha: 0.05),
@@ -363,33 +363,33 @@ class _WeightLiftingState extends State<WeightLifting> {
                                     ],
                                   ),
                                   child: Padding(
-                                    padding: EdgeInsets.all(16),
+                                    padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.all(16)),
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           'Push',
                                           style: TextStyle(
-                                            fontSize: 16,
+                                            fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                                             fontWeight: FontWeight.w600,
                                             color: Colors.black,
                                             fontFamily: 'SF Pro Display',
                                           ),
                                         ),
-                                        SizedBox(height: 8),
+                                        SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 8)),
                                         Text(
                                           'Bench Press (Barbell), Incline Chest Press (Machine), Triceps Pushdown...',
                                           style: TextStyle(
-                                            fontSize: 13,
+                                            fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 13),
                                             fontWeight: FontWeight.normal,
                                             color: Colors.grey[600],
                                             fontFamily: 'SF Pro Display',
                                           ),
                                         ),
-                                        SizedBox(height: 16),
+                                        SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 16)),
                                         SizedBox(
                                           width: double.infinity,
-                                          height: 48,
+                                          height: DeviceSizeAdapter.getScaledHeight(context, 48),
                                           child: ElevatedButton(
                                             onPressed: () {
                                               // Handle start routine
@@ -399,13 +399,13 @@ class _WeightLiftingState extends State<WeightLifting> {
                                               elevation: 0,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(24),
+                                                    BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 24)),
                                               ),
                                             ),
                                             child: Text(
                                               'Start Routine',
                                               style: TextStyle(
-                                                fontSize: 14,
+                                                fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                                                 fontWeight: FontWeight.w500,
                                                 color: Colors.white,
                                                 fontFamily: 'SF Pro Display',
@@ -434,7 +434,7 @@ class _WeightLiftingState extends State<WeightLifting> {
           left: 0,
           right: 0,
           bottom: 0,
-          height: 20.0,
+          height: DeviceSizeAdapter.getScaledHeight(context, 20.0),
           child: Container(color: Colors.white),
         ),
         Consumer<WorkoutSessionProvider>(

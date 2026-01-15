@@ -1,10 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/next_intro_screen.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/gender_selection_screen.dart';
 import 'package:fitness_app/Features/onboarding/presentation/screens/weight_height_copy_screen.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/weight_goal_copy_screen.dart';
-import 'package:fitness_app/Features/onboarding/presentation/screens/questions/basic_info_screen.dart';
 
 class NextIntroScreen5 extends StatefulWidget {
   final bool isMetric;
@@ -204,36 +200,6 @@ class _NextIntroScreen5State extends State<NextIntroScreen5> {
           gymGoal: widget.gymGoal,
           initialHeightInCm:
               widget.heightInCm, // Pass the height parameter from this screen
-        ),
-      ),
-    );
-  }
-
-  Widget _buildOption(String text, {required int index}) {
-    final isSelected = selectedIndex == index;
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectedIndex = index;
-          selectedGoal = text;
-        });
-      },
-      child: Container(
-        height: 64,
-        decoration: BoxDecoration(
-          color: isSelected ? Colors.black : const Color(0xFFF0F1F3),
-          borderRadius: BorderRadius.circular(28),
-        ),
-        child: Center(
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w600,
-              color: isSelected ? Colors.white : Colors.black,
-              fontFamily: '.SF Pro Display',
-            ),
-          ),
         ),
       ),
     );

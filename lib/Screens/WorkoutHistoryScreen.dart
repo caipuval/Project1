@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'package:intl/intl.dart';
+import '../core/utils/device_size_adapter.dart';
 
 class WorkoutHistoryScreen extends StatefulWidget {
   const WorkoutHistoryScreen({Key? key}) : super(key: key);
@@ -104,8 +105,7 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 29)
-                            .copyWith(top: 16, bottom: 8.5),
+                        padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29).copyWith(top: 16, bottom: 8.5)),
                         child: Stack(
                           children: [
                             Center(
@@ -116,7 +116,7 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
                                     'Workout History',
                                     style: TextStyle(
                                       color: Colors.black,
-                                      fontSize: 24,
+                                      fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 24),
                                       fontWeight: FontWeight.bold,
                                       fontFamily: 'SF Pro Display',
                                     ),
@@ -128,7 +128,7 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
                               left: 0,
                               child: IconButton(
                                 icon: Icon(Icons.arrow_back,
-                                    color: Colors.black, size: 24),
+                                    color: Colors.black, size: DeviceSizeAdapter.getResponsiveIconSize(context, 24)),
                                 onPressed: () => Navigator.pop(context),
                                 padding: EdgeInsets.zero,
                                 constraints: BoxConstraints(),
@@ -143,8 +143,8 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
               ),
               // Divider line
               Container(
-                margin: EdgeInsets.symmetric(horizontal: 29),
-                height: 0.5,
+                margin: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29)),
+                height: DeviceSizeAdapter.getScaledHeight(context, 0.5),
                 color: Color(0xFFBDBDBD),
               ),
 
@@ -170,26 +170,26 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
         children: [
           Image.asset(
             'assets/images/empty_state.png',
-            width: 120,
-            height: 120,
+            width: DeviceSizeAdapter.getScaledSize(context, 120),
+            height: DeviceSizeAdapter.getScaledSize(context, 120),
             color: Colors.grey[400],
           ),
-          SizedBox(height: 16),
+          SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 16)),
           Text(
             'No workouts yet',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 18),
               fontWeight: FontWeight.bold,
               color: Colors.grey[800],
               fontFamily: 'SF Pro Display',
             ),
           ),
-          SizedBox(height: 8),
+          SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 8)),
           Text(
             'Complete a workout and save it\nto see it here',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 14,
+              fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
               color: Colors.grey[600],
               fontFamily: 'SF Pro Display',
             ),
@@ -201,7 +201,7 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
 
   Widget _buildWorkoutList() {
     return ListView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 20, vertical: 16)),
       itemCount: _workouts.length,
       itemBuilder: (context, index) {
         final workout = _workouts[index];
@@ -220,10 +220,10 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
     final id = workout['id'];
 
     return Container(
-      margin: EdgeInsets.only(bottom: 16),
+      margin: EdgeInsets.only(bottom: DeviceSizeAdapter.getScaledHeight(context, 16)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 16)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -237,10 +237,10 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
         direction: DismissDirection.endToStart,
         background: Container(
           alignment: Alignment.centerRight,
-          padding: EdgeInsets.only(right: 20),
+          padding: EdgeInsets.only(right: DeviceSizeAdapter.getScaledWidth(context, 20)),
           decoration: BoxDecoration(
             color: Colors.red,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 16)),
           ),
           child: Icon(Icons.delete, color: Colors.white),
         ),
@@ -259,7 +259,7 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
           );
         },
         child: Padding(
-          padding: EdgeInsets.all(16),
+          padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.all(16)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -269,14 +269,14 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
                     type.toLowerCase().contains('run')
                         ? 'assets/images/Shoe.png'
                         : 'assets/images/Dumbbell.png',
-                    width: 24,
-                    height: 24,
+                    width: DeviceSizeAdapter.getResponsiveIconSize(context, 24),
+                    height: DeviceSizeAdapter.getResponsiveIconSize(context, 24),
                   ),
-                  SizedBox(width: 10),
+                  SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 10)),
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 16),
                       fontWeight: FontWeight.bold,
                       fontFamily: 'SF Pro Display',
                     ),
@@ -285,14 +285,14 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
                   Text(
                     date,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 12),
                       color: Colors.grey[600],
                       fontFamily: 'SF Pro Display',
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 12),
+              SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 12)),
 
               // Stats row
               Row(
@@ -321,11 +321,11 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
 
               if (workout['description'] != null &&
                   workout['description'].toString().isNotEmpty) ...[
-                SizedBox(height: 12),
+                SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 12)),
                 Text(
                   workout['description'],
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                     color: Colors.grey[700],
                     fontFamily: 'SF Pro Display',
                   ),
@@ -351,25 +351,25 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
             children: [
               Icon(
                 icon,
-                size: 14,
+                size: DeviceSizeAdapter.getResponsiveIconSize(context, 14),
                 color: Colors.black54,
               ),
-              SizedBox(width: 4),
+              SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 4)),
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 12),
                   color: Colors.grey[600],
                   fontFamily: 'SF Pro Display',
                 ),
               ),
             ],
           ),
-          SizedBox(height: 4),
+          SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 4)),
           Text(
             value,
             style: TextStyle(
-              fontSize: 14,
+              fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
               fontWeight: FontWeight.w500,
               fontFamily: 'SF Pro Display',
             ),

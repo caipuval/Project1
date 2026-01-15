@@ -4,6 +4,7 @@ import 'package:fitness_app/Features/onboarding/presentation/screens/questions/g
 import 'package:fitness_app/Features/onboarding/presentation/screens/box_screen.dart';
 import 'package:fitness_app/Features/onboarding/presentation/screens/sign_screen.dart';
 import 'package:fitness_app/core/widgets/responsive_scaffold.dart';
+import 'package:fitness_app/core/utils/device_size_adapter.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -147,12 +148,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                           ),
                           child: Padding(
-                            padding: EdgeInsets.fromLTRB(
-                              24,
-                              24,
-                              24,
-                              20,
-                            ),
+                            padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.fromLTRB(24, 24, 24, 20)),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -166,8 +162,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                               : pageIndex == 4
                                                   ? 'Track Friends &\nShare Your Journey'
                                                   : 'Achieving Your Dream Body\nMade Easy',
-                                  style: const TextStyle(
-                                    fontSize: 25,
+                                  style: TextStyle(
+                                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 25),
                                     fontWeight: FontWeight.w700,
                                     height: 1.21,
                                     fontFamily: '.SF Pro Display',
@@ -176,8 +172,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   textAlign: TextAlign.center,
                                 ),
                                 SizedBox(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.01),
+                                    height: DeviceSizeAdapter.getScaledHeight(context, MediaQuery.of(context).size.height * 0.01)),
                                 Text(
                                   pageIndex == 1
                                       ? 'Snap a photo and AI calculates your calories, protein, fats, and carbs instantly'
@@ -189,7 +184,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                                   ? "See your friends' workouts, meals, progress and get fit together"
                                                   : 'Track your nutrition, workouts, and progress all in one place',
                                   style: TextStyle(
-                                    fontSize: 17,
+                                    fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 17),
                                     fontWeight: FontWeight.w400,
                                     height: 1.3,
                                     fontFamily: '.SF Pro Display',
@@ -225,9 +220,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         );
                       },
                       child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
-                        width: 8,
-                        height: 8,
+                        margin: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 4)),
+                        width: DeviceSizeAdapter.getScaledSize(context, 8),
+                        height: DeviceSizeAdapter.getScaledSize(context, 8),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: i == index
@@ -256,15 +251,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               // Continue button
               Positioned(
-                left: 24,
-                right: 24,
-                bottom: MediaQuery.of(context).size.height * 0.06,
+                left: DeviceSizeAdapter.getScaledWidth(context, 24),
+                right: DeviceSizeAdapter.getScaledWidth(context, 24),
+                bottom: DeviceSizeAdapter.getScaledHeight(context, MediaQuery.of(context).size.height * 0.06),
                 child: Container(
                   width: double.infinity,
-                  height: MediaQuery.of(context).size.height * 0.0689,
+                  height: DeviceSizeAdapter.getScaledHeight(context, MediaQuery.of(context).size.height * 0.0689),
                   decoration: BoxDecoration(
                     color: Colors.black,
-                    borderRadius: BorderRadius.circular(28),
+                    borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 28)),
                   ),
                   child: TextButton(
                     onPressed: () {
@@ -275,10 +270,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       );
                     },
-                    child: const Text(
+                    child: Text(
                       'Start Now',
                       style: TextStyle(
-                        fontSize: 17,
+                        fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 17),
                         fontWeight: FontWeight.w500,
                         fontFamily: '.SF Pro Display',
                         color: Colors.white,

@@ -7,6 +7,7 @@ import '../Screens/WeightLifting.dart';
 import '../Widgets/WorkoutSessionBanner.dart';
 import '../WorkoutSession/WorkoutSessionProvider.dart';
 import 'package:provider/provider.dart';
+import '../core/utils/device_size_adapter.dart';
 
 class ChooseWorkout extends StatefulWidget {
   const ChooseWorkout({Key? key}) : super(key: key);
@@ -40,15 +41,14 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
               children: [
                 // Header with title
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 29)
-                      .copyWith(top: 16, bottom: 8.5),
+                  padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29).copyWith(top: 16, bottom: 8.5)),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
                         'Workout',
                         style: TextStyle(
-                          fontSize: 24,
+                          fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 24),
                           fontWeight: FontWeight.bold,
                           fontFamily: 'SF Pro Display',
                           color: Colors.black,
@@ -61,14 +61,14 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
 
                 // Slim gray divider line
                 Container(
-                  margin: EdgeInsets.symmetric(horizontal: 29),
-                  height: 0.5,
+                  margin: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29)),
+                  height: DeviceSizeAdapter.getScaledHeight(context, 0.5),
                   color: Color(0xFFBDBDBD),
                 ),
 
                 Expanded(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 29),
+                    padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 29)),
                     child: Column(
                       children: [
                         Spacer(flex: 2),
@@ -86,7 +86,7 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
                             );
                           },
                         ),
-                        SizedBox(height: 12),
+                        SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 12)),
 
                         // Running Option
                         _buildWorkoutCard(
@@ -102,7 +102,7 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
                             );
                           },
                         ),
-                        SizedBox(height: 12),
+                        SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 12)),
 
                         // More Option
                         _buildWorkoutCard(
@@ -127,17 +127,17 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
             ),
           ),
           if (isBannerVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 90.0 - 0.5, // align exactly with nav bar, account for divider
-              child: WorkoutSessionBanner(),
-            ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: DeviceSizeAdapter.getScaledHeight(context, 90.0 - 0.5), // align exactly with nav bar, account for divider
+            child: WorkoutSessionBanner(),
+          ),
           Positioned(
             left: 0,
             right: 0,
             bottom: 0,
-            height: 90,
+            height: DeviceSizeAdapter.getScaledHeight(context, 90),
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -150,9 +150,9 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
                 ],
               ),
               child: Padding(
-                padding: const EdgeInsets.only(top: 0),
+                padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.only(top: 0)),
                 child: Transform.translate(
-                  offset: Offset(0, -5),
+                  offset: Offset(0, DeviceSizeAdapter.getScaledHeight(context, -5)),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
@@ -184,10 +184,10 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
     VoidCallback onTap,
   ) {
     return Container(
-      height: 84,
+      height: DeviceSizeAdapter.getScaledHeight(context, 84),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -201,15 +201,15 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(DeviceSizeAdapter.getResponsiveRadius(context, 15)),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: DeviceSizeAdapter.getScaledPadding(context, EdgeInsets.symmetric(horizontal: 20, vertical: 16)),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Container(
-                  width: 48,
-                  height: 48,
+                  width: DeviceSizeAdapter.getScaledSize(context, 48),
+                  height: DeviceSizeAdapter.getScaledSize(context, 48),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF9F8FE),
                     shape: BoxShape.circle,
@@ -217,13 +217,13 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
                   child: Center(
                     child: Image.asset(
                       iconPath,
-                      width: title == 'More' ? 28 : 32,
-                      height: title == 'More' ? 28 : 32,
+                      width: DeviceSizeAdapter.getResponsiveIconSize(context, title == 'More' ? 28 : 32),
+                      height: DeviceSizeAdapter.getResponsiveIconSize(context, title == 'More' ? 28 : 32),
                       color: Colors.black87,
                     ),
                   ),
                 ),
-                const SizedBox(width: 16),
+                SizedBox(width: DeviceSizeAdapter.getResponsiveSpacing(context, 16)),
                 Expanded(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -231,17 +231,17 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
                     children: [
                       Text(
                         title,
-                        style: const TextStyle(
-                          fontSize: 17,
+                        style: TextStyle(
+                          fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 17),
                           fontWeight: FontWeight.w600,
                           color: Colors.black,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 4)),
                       Text(
                         subtitle,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 14),
                           color: Colors.grey[600],
                         ),
                       ),
@@ -280,17 +280,17 @@ class _ChooseWorkoutState extends State<ChooseWorkout> {
         children: [
           Image.asset(
             iconPath,
-            width: 27.6,
-            height: 27.6,
+            width: DeviceSizeAdapter.getResponsiveIconSize(context, 27.6),
+            height: DeviceSizeAdapter.getResponsiveIconSize(context, 27.6),
             color: isSelected ? Colors.black : Colors.grey,
             fit: BoxFit.contain,
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: DeviceSizeAdapter.getResponsiveSpacing(context, 4)),
           Text(
             label,
             style: TextStyle(
               color: isSelected ? Colors.black : Colors.grey,
-              fontSize: 12,
+              fontSize: DeviceSizeAdapter.getResponsiveFontSize(context, 12),
               fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
               decoration: TextDecoration.none,
             ),
